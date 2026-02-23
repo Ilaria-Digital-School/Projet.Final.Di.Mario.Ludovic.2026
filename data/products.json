@@ -1,0 +1,114 @@
+[
+  {
+    "id": 1,
+    "image": "im1.jpeg",
+    "title": "Tasse Épuré Brute",
+    "description": "Une pièce simple et élégante.",
+    "alt_text": "Petite Tasse cylindrique en céramique blanche brute texturée avec des lignes horizontales discrètes, doté d'une anse en forme de double cœur, posé sur un socle en bois."
+  },
+  {
+    "id": 2,
+    "image": "im2.jpeg",
+    "title": "Tasse Poisson",
+    "description": "Idéale pour vos boissons chaudes.",
+    "alt_text": "Petite tasse artisanale en céramique émaillée d'un bleu profond brillant avec des bords irréguliers et une anse évoquant une nageoire ou une aile."
+  },
+  {
+    "id": 3,
+    "image": "im3.jpeg",
+    "title": "Assiette Florale",
+    "description": "Ajoute une touche de nature à votre table.",
+    "alt_text": "Coupe sur pied en céramique blanche mate avec de larges bords ondulés rappelant la forme d'une fleur épanouie."
+  },
+  {
+    "id": 4,
+    "image": "im4.jpeg",
+    "title": "Bol Brut Naturel",
+    "description": "Un design authentique et chaleureux.",
+    "alt_text": "Bol arrondi en céramique blanche brute aux parois épaisses et à l'aspect brut, présenté sur un cube en bois clair."
+  },
+  {
+    "id": 5,
+    "image": "im5.jpeg",
+    "title": "Service à Café",
+    "description": "L'ensemble parfait pour vos convives.",
+    "alt_text": "Série de cinq petites tasses blanches en céramique émaillée à expresso avec anses en forme de cœur, disposées sur un plan de travail en marbre blanc devant un miroir."
+  },
+  {
+    "id": 6,
+    "image": "im6.jpeg",
+    "title": "Présentoirs en Cascade",
+    "description": "Mettez en valeur vos créations culinaires.",
+    "alt_text": "Serviteur à trois étages avec des plateaux aux bords ondulés blancs soulignés d'un liseré bleu, et un pied central décoré de rayures verticales bleues."
+  },
+  {
+    "id": 7,
+    "image": "im7.jpeg",
+    "title": "Tasse Brute",
+    "description": "L'élégance naturellement brute.",
+    "alt_text": "Petite tasse basse en céramique blanche brute faite main, avec une petite anse ronde et des parois légèrement irrégulières."
+  },
+  {
+    "id": 8,
+    "image": "im8.jpeg",
+    "title": "Assiette Ondulée",
+    "description": "Finesse et élégance pour chaque détail.",
+    "alt_text": "Assiette creuse aux bords très ondulés de couleur bleu saphir avec un dégradé vers le blanc au centre."
+  },
+  {
+    "id": 9,
+    "image": "im9.jpeg",
+    "title": "Présentoir Coeur Ondulé",
+    "description": "Un cadeau attentionné.",
+    "alt_text": "Présentoir bas sur petit pied, blanche avec un liseré rouge vif sur le bord ondulé et des touches de rouge verticales sur la base."
+  },
+  {
+    "id": 10,
+    "image": "im10.jpeg",
+    "title": "Petite tasse à Café",
+    "description": "Pour vos pauses détente.",
+    "alt_text": "Petite tasse en céramique blanche brut avec une anse plate en forme de demi-cœur sur le côté gauche."
+  },
+  {
+    "id": 11,
+    "image": "im11.jpeg",
+    "title": "Serivce à Café",
+    "description": "L'art de la table réinventé.",
+    "alt_text": "Série de quatre tasses à café artisanales blanches avec anses en forme de cœur, alignées en diagonale sur un plan de travail en marbre blanc devant un miroir."
+  },
+  {
+    "id": 12,
+    "image": "im12.jpeg",
+    "title": "Bol Ondulé",
+    "description": "Idéal pour soupes ou salades.",
+    "alt_text": "Petit bol blanc en céramique aux bords très ondulés et irréguliers, évoquant la forme d'un coquillage ou d'une corolle de fleur, posé sur une surface neutre."
+  },
+  {
+    "id": 13,
+    "image": "im14.jpeg",
+    "title": "Tasse Amore Mio",
+    "description": "Des tasses façonnées avec amour.",
+    "alt_text": "Petite tasse en céramique blanche avec un liseré bleu sur le bord supérieur et des bandes verticales bleues peintes à la main sur le corps, dotée d'une anse en forme de cœur."
+  },
+  {
+    "id": 14,
+    "image": "im15.jpeg",
+    "title": "Coupe Frisée",
+    "description": "Design unique et moderne.",
+    "alt_text": "Ensemble de quatre pièces en céramique blanche et bleue : deux grandes coupes sur pied aux bords ondulés et deux tasses avec anses cœur, toutes décorées de rayures verticales bleues artisanales."
+  },
+  {
+    "id": 15,
+    "image": "im16.jpeg",
+    "title": "Coupe Présentoir Ondulé",
+    "description": "Originalité pour votre service.",
+    "alt_text": "Grande coupe sur pied en céramique avec un plateau large aux bords ondulés de couleur crème et un liseré bleu clair, sur un pied orné de larges bandes bleues fondues."
+  },
+  {
+    "id": 16,
+    "image": "im17.jpeg",
+    "title": "Coupe Émaillée",
+    "description": "Pièce unique en céramique émaillée.",
+    "alt_text": "Coupe sur pied artisanale blanche avec un liseré noir sur le bord ondulé et des motifs de gouttes ou traits verticaux noirs peints sur le pied central."
+  }
+]

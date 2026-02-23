@@ -1,0 +1,206 @@
+/*
+ * Fichier : responsive.css
+ * Description : Ce fichier contient les règles CSS spécifiques pour rendre le site web adaptatif
+ *              à différentes tailles d'écran (smartphones, tablettes, ordinateurs de bureau).
+ *              Il utilise des "media queries" pour appliquer des styles différents
+ *              en fonction de la largeur de la fenêtre d'affichage.
+ */
+
+/* Responsive adjustments for Tablets (max-width: 1024px) */
+/*
+ * Cette media query s'applique lorsque la largeur de la fenêtre d'affichage est
+ * de 1024 pixels ou moins. C'est une taille typique pour les tablettes en mode paysage,
+ * ou pour des écrans d'ordinateurs portables plus petits.
+ * L'objectif est d'optimiser la mise en page pour ces appareils intermédiaires.
+ */
+@media (max-width: 1024px) {
+    /* Ajuste l'espacement entre les éléments de la liste de navigation principale. */
+    .main-nav ul li {
+        margin-left: 20px; /* Réduit la marge à gauche pour économiser de l'espace. */
+    }
+
+    /* Redimensionne le texte du carrousel. */
+    .carousel-text {
+        font-size: 1.8em; /* Diminue légèrement la taille de la police pour mieux s'adapter. */
+        padding: 15px 30px; /* Ajuste le padding autour du texte. */
+    }
+
+    /* Adapte la grille de la galerie pour les tablettes. */
+    .gallery-grid {
+        /* Utilise `repeat(auto-fit, minmax(250px, 1fr))` pour créer des colonnes qui s'ajustent
+           automatiquement. Chaque colonne aura une largeur minimale de 250px et occupera
+           une fraction égale de l'espace disponible. Cela permet d'avoir généralement
+           3 ou 4 colonnes sur une tablette, au lieu de 4 ou plus sur un grand écran. */
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px; /* Réduit l'espacement entre les éléments de la grille. */
+    }
+
+    /* Ajuste la hauteur des images dans les cartes de produit. */
+    .product-card img {
+        height: 220px; /* Diminue la hauteur fixe des images pour qu'elles prennent moins de place. */
+    }
+
+    /* Ajuste le padding de la section "À propos". */
+    .about-section {
+        padding: 30px 0; /* Réduit le padding vertical pour optimiser l'espace. */
+    }
+
+    /* Ajuste la taille et la position de l'image de profil dans la section "À propos". */
+    .profile-image-wrapper {
+        width: 150px; /* Réduit la largeur du conteneur de l'image. */
+        height: 150px; /* Réduit la hauteur du conteneur de l'image. */
+        margin-top: -80px; /* Ajuste la marge supérieure négative pour un positionnement différent. */
+    }
+
+    /* Ajuste la taille de la police du titre dans la section "À propos". */
+    .about-text h2 {
+        font-size: 2em; /* Diminue la taille de la police du titre. */
+    }
+
+    /* Adapte la section de contact. */
+    .contact-section {
+        flex-direction: column; /* Organise les éléments (info et formulaire) en colonne. */
+        padding: 30px; /* Ajuste le padding général de la section. */
+        gap: 30px; /* Ajoute un espacement entre les éléments flex (info et formulaire). */
+    }
+}
+
+/* Responsive adjustments for Tablets & Mobiles (max-width: 768px) */
+/*
+ * Cette media query est activée lorsque la largeur de la fenêtre d'affichage est
+ * de 768 pixels ou moins. C'est une taille courante pour les smartphones en mode paysage
+ * et les tablettes en mode portrait, jusqu'aux smartphones en mode portrait.
+ * C'est ici que l'on introduit généralement un menu "hamburger" et des changements majeurs
+ * de mise en page pour s'adapter aux écrans plus petits.
+ */
+@media (max-width: 768px) {
+    /* Ajuste l'en-tête principal. */
+    .main-header .container {
+        flex-wrap: wrap; /* Permet aux éléments flex de passer à la ligne suivante si l'espace est insuffisant. */
+        justify-content: center; /* Centre horizontalement le logo et le bouton de mode sombre/hamburger. */
+    }
+
+    /* Ajuste le logo. */
+    .logo {
+        width: 100%; /* Le logo prend toute la largeur disponible. */
+        text-align: center; /* Centre le texte du logo. */
+        margin-bottom: 15px; /* Ajoute un espace sous le logo. */
+    }
+
+    /* Masque la navigation principale par défaut et ajuste son comportement mobile. */
+    .main-nav {
+        display: none; /* Masque la navigation par défaut sur mobile. Elle sera affichée via JavaScript. */
+        width: 100%; /* Prend toute la largeur disponible. */
+        order: 3; /* Force la navigation à apparaître en dessous du logo et du toggle. */
+        margin-top: 20px; /* Ajoute un espace au-dessus de la navigation dépliée. */
+    }
+
+    /* Affiche la navigation lorsque la classe 'active' est ajoutée par JavaScript (menu hamburger). */
+    .main-nav.active {
+        display: block; /* Rend la navigation visible. */
+    }
+
+    /* Ajuste la liste d'éléments de navigation. */
+    .main-nav ul {
+        flex-direction: column; /* Empile les éléments de navigation verticalement. */
+        text-align: center; /* Centre le texte de chaque élément de navigation. */
+        width: 100%; /* La liste prend toute la largeur disponible. */
+    }
+
+    /* Ajuste la marge des éléments individuels de la navigation. */
+    .main-nav ul li {
+        margin: 10px 0; /* Ajoute des marges verticales entre les liens de navigation. */
+    }
+
+    /* Affiche le bouton du menu hamburger sur mobile. */
+    .hamburger-menu {
+        display: flex; /* Rend le menu hamburger visible (était 'none' par défaut pour desktop). */
+        position: absolute; /* Positionne le bouton par rapport à l'en-tête (parent positionné). */
+        right: 20px; /* Positionne le bouton à 20px du bord droit. */
+        top: 25px; /* Ajuste la position verticale pour l'aligner avec le logo. */
+    }
+
+    /* Ajuste le bouton de mode sombre. */
+    .dark-mode-toggle {
+        margin-left: 0; /* Supprime la marge gauche. */
+        position: absolute; /* Positionne le bouton par rapport à l'en-tête. */
+        left: 20px; /* Positionne le bouton à 20px du bord gauche. */
+        top: 25px; /* Ajuste la position verticale pour l'aligner avec le logo. */
+    }
+
+    /* Animations du menu hamburger lors de l'activation. */
+    /* Ces règles transforment les barres du hamburger en une croix lorsque le menu est actif. */
+    .hamburger-menu.active span:nth-child(1) {
+        transform: rotate(45deg) translate(5px, 5px); /* Transforme la première barre. */
+    }
+    .hamburger-menu.active span:nth-child(2) {
+        opacity: 0; /* Cache la barre du milieu. */
+    }
+    .hamburger-menu.active span:nth-child(3) {
+        transform: rotate(-45deg) translate(5px, -5px); /* Transforme la troisième barre. */
+    }
+
+    /* Ajuste la hauteur du carrousel. */
+    .carousel {
+        height: 40vh; /* Réduit la hauteur du carrousel à 40% de la hauteur du viewport. */
+    }
+
+    /* Ajuste le texte du carrousel. */
+    .carousel-text {
+        font-size: 1.4em; /* Réduit encore plus la taille de la police. */
+        padding: 10px 20px; /* Réduit le padding. */
+        max-width: 90%; /* Limite la largeur du texte pour qu'il ne s'étende pas trop. */
+    }
+
+    /* Ajuste la taille des titres de section. */
+    .section-title {
+        font-size: 2em; /* Diminue la taille de la police des titres de section. */
+        margin-bottom: 30px; /* Ajuste la marge inférieure. */
+    }
+
+    /* Adapte la grille de la galerie pour les mobiles. */
+    .gallery-grid {
+        grid-template-columns: 1fr; /* Force la grille à afficher une seule colonne. */
+    }
+
+    /* Ajuste la hauteur des images dans les cartes de produit. */
+    .product-card img {
+        height: 200px; /* Réduit encore la hauteur des images. */
+    }
+
+    /* Ajuste le padding du contenu de la section "À propos". */
+    .about-content {
+        padding: 20px; /* Réduit le padding général. */
+    }
+
+    /* Adapte le conteneur du profil dans la section "À propos". */
+    .profile-container {
+        flex-direction: column; /* Empile les éléments du profil verticalement. */
+        align-items: center; /* Centre horizontalement les éléments. */
+        text-align: center; /* Centre le texte dans ce conteneur. */
+    }
+
+    /* Ajuste la taille et la position de l'image de profil. */
+    .profile-image-wrapper {
+        width: 120px; /* Réduit la largeur. */
+        height: 120px; /* Réduit la hauteur. */
+        margin-top: -60px; /* Ajuste la marge supérieure négative. */
+        margin-bottom: 20px; /* Ajoute une marge en bas de l'image de profil. */
+    }
+
+    /* Ajuste la taille de la police du titre dans la section "À propos". */
+    .about-text h2 {
+        font-size: 1.8em; /* Réduit la taille de la police. */
+    }
+
+    /* Ajuste le padding de la section de contact. */
+    .contact-section {
+        padding: 20px; /* Réduit le padding général de la section. */
+    }
+
+    /* Ajuste la largeur des conteneurs d'informations et de formulaire de contact. */
+    .contact-info, .contact-form-container {
+        min-width: unset; /* Supprime la largeur minimale définie précédemment. */
+        width: 100%; /* Prend toute la largeur disponible. */
+    }
+}
