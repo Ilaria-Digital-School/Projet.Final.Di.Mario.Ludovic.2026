@@ -1,0 +1,314 @@
+/*
+ * Fichier : main.css
+ * Description : Ce fichier contient les styles CSS globaux et de base pour le site web.
+ *              Il inclut la définition des variables de couleur pour le mode clair et sombre,
+ *              les styles de réinitialisation, la typographie, la mise en page générale,
+ *              ainsi que les styles des composants majeurs comme l'en-tête et le pied de page.
+ */
+
+/* Variables pour le mode clair */
+/*
+ * La pseudo-classe `:root` représente l'élément racine du document (généralement `<html>`).
+ * C'est l'endroit idéal pour définir des variables CSS (propriétés personnalisées)
+ * car elles seront accessibles depuis n'importe où dans le document.
+ * Ces variables définissent le thème par défaut (mode clair).
+ */
+:root {
+    --primary-color: #5d5d5d; /* Couleur principale pour le texte (gris foncé). */
+    --secondary-color: #a0a0a0; /* Couleur secondaire pour le texte (gris plus clair). */
+    --background-color: #f8f8f8; /* Couleur d'arrière-plan très claire pour le corps du site. */
+    --surface-color: #ffffff; /* Couleur pour les surfaces ou "cartes" (blanc). */
+    --border-color: #e0e0e0; /* Couleur pour les bordures. */
+    --accent-color: #6a8e73; /* Couleur d'accentuation (vert terreux). */
+    --text-color-dark: #333333; /* Couleur de texte plus foncée pour les titres. */
+    --text-color-light: #ffffff; /* Couleur de texte claire (utilisée sur fonds sombres). */
+    --link-color: #8c8c8c; /* Couleur des liens (gris légèrement foncé). */
+    --link-hover-color: #333333; /* Couleur des liens au survol (plus foncée). */
+    --header-bg: rgba(255, 255, 255, 0.9); /* Arrière-plan de l'en-tête, semi-transparent blanc. */
+    --footer-bg: #333333; /* Arrière-plan du pied de page (gris très foncé). */
+    --footer-text-color: #f8f8f8; /* Couleur du texte du pied de page (très clair). */
+}
+
+/* Variables pour le mode sombre */
+/*
+ * En ajoutant la classe `dark-mode` au `<body>`, ces variables de couleur
+ * vont surcharger celles définies dans `:root`, changeant ainsi l'apparence
+ * globale du site pour le mode sombre.
+ */
+body.dark-mode {
+    --primary-color: #e0e0e0; /* Texte principal plus clair. */
+    --secondary-color: #b0b0b0; /* Texte secondaire plus clair. */
+    --background-color: #1a1a1a; /* Arrière-plan très sombre. */
+    --surface-color: #2a2a2a; /* Surfaces/cartes sombres. */
+    --border-color: #444444; /* Bordures sombres. */
+    --accent-color: #8bb796; /* Vert terreux plus clair pour un bon contraste en mode sombre. */
+    --text-color-dark: #f0f0f0; /* Titres plus clairs. */
+    --text-color-light: #1a1a1a; /* Texte foncé sur fonds clairs (si nécessaire en dark mode). */
+    --link-color: #cccccc; /* Liens plus clairs. */
+    --link-hover-color: #f0f0f0; /* Liens encore plus clairs au survol. */
+    --header-bg: rgba(42, 42, 42, 0.9); /* En-tête semi-transparent sombre. */
+    --footer-bg: #111111; /* Pied de page très, très sombre. */
+    --footer-text-color: #cccccc; /* Texte du pied de page plus clair. */
+}
+
+/* Global styles (Styles globaux) */
+/*
+ * Réinitialisation des styles par défaut du navigateur.
+ * Applique `box-sizing: border-box` pour faciliter la gestion des dimensions.
+ * Supprime les marges et paddings par défaut de tous les éléments.
+ */
+* {
+    box-sizing: border-box; /* Inclut le padding et les bordures dans la largeur/hauteur d'un élément. */
+    margin: 0; /* Réinitialise toutes les marges. */
+    padding: 0; /* Réinitialise tous les paddings. */
+}
+
+/* Rend le défilement fluide lors de l'utilisation d'ancres (liens internes). */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Styles de base pour le corps du document. */
+body {
+    font-family: 'Open Sans', sans-serif; /* Police de caractères facile à lire (dyslexia-friendly). */
+    line-height: 1.6; /* Hauteur de ligne pour une meilleure lisibilité. */
+    color: var(--primary-color); /* Utilise la couleur primaire pour le texte par défaut. */
+    background-color: var(--background-color); /* Utilise la couleur d'arrière-plan par défaut. */
+    /* Transition douce pour le changement de couleurs lors du basculement mode clair/sombre. */
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Conteneur générique pour centrer le contenu et limiter sa largeur. */
+.container {
+    max-width: 1200px; /* Largeur maximale du conteneur. */
+    margin: 0 auto; /* Centre le conteneur horizontalement. */
+    padding: 0 20px; /* Padding latéral pour éviter que le contenu ne touche les bords sur petits écrans. */
+}
+
+/* Styles des liens hypertexte. */
+a {
+    color: var(--link-color); /* Utilise la couleur définie pour les liens. */
+    text-decoration: none; /* Supprime le soulignement par défaut des liens. */
+    transition: color 0.3s ease; /* Transition pour un effet doux au survol. */
+}
+
+/* Styles des liens au survol. */
+a:hover {
+    color: var(--link-hover-color); /* Change la couleur au survol. */
+}
+
+/* Styles pour tous les titres (h1 à h6). */
+h1, h2, h3, h4, h5, h6 {
+    color: var(--text-color-dark); /* Utilise la couleur de texte foncée pour les titres. */
+    margin-bottom: 0.5em; /* Marge inférieure pour espacer les titres du contenu suivant. */
+    font-weight: 600; /* Poids de la police légèrement gras. */
+}
+
+/* Styles des paragraphes. */
+p {
+    margin-bottom: 1em; /* Marge inférieure pour espacer les paragraphes. */
+}
+
+/* Styles des images. */
+img {
+    max-width: 100%; /* S'assure que les images ne dépassent pas la largeur de leur conteneur. */
+    height: auto; /* Maintient le ratio d'aspect de l'image. */
+    display: block; /* Supprime l'espace sous l'image souvent créé par les images inline. */
+}
+
+/* Header (En-tête) */
+.main-header {
+    background-color: var(--header-bg); /* Utilise la couleur d'arrière-plan de l'en-tête (semi-transparent). */
+    padding: 15px 0; /* Padding vertical. */
+    position: sticky; /* L'en-tête reste visible en haut lors du défilement. */
+    top: 0; /* Fixe l'en-tête en haut de la fenêtre d'affichage. */
+    z-index: 1000; /* Assure que l'en-tête est au-dessus des autres éléments. */
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); /* Ombre légère pour donner de la profondeur. */
+    transition: background-color 0.3s ease; /* Transition pour le changement de couleur de l'en-tête. */
+}
+
+/* Disposition des éléments dans le conteneur de l'en-tête. */
+.main-header .container {
+    display: flex; /* Utilise Flexbox pour organiser les éléments. */
+    justify-content: space-between; /* Distribue l'espace entre les éléments (logo à gauche, nav à droite). */
+    align-items: center; /* Centre les éléments verticalement. */
+}
+
+/* Styles du logo. */
+.logo {
+    font-size: 1.8em; /* Taille de la police du logo. */
+    font-weight: 700; /* Poids de la police gras. */
+    color: var(--text-color-dark); /* Couleur du texte du logo. */
+    text-transform: uppercase; /* Met le texte en majuscules. */
+    letter-spacing: 1px; /* Espacement entre les lettres. */
+}
+
+/* Styles de la navigation principale. */
+.main-nav ul {
+    list-style: none; /* Supprime les puces de liste. */
+    display: flex; /* Utilise Flexbox pour aligner les éléments horizontalement. */
+}
+
+/* Espacement des éléments de la liste de navigation. */
+.main-nav ul li {
+    margin-left: 30px; /* Marge à gauche pour séparer les liens. */
+}
+
+/* Styles des liens de navigation. */
+.main-nav ul li a {
+    color: var(--primary-color); /* Couleur des liens de navigation. */
+    font-weight: 600; /* Poids de la police semi-gras. */
+    font-size: 1.1em; /* Taille de la police légèrement augmentée. */
+    position: relative; /* Nécessaire pour positionner l'effet de soulignement. */
+}
+
+/* Effet de soulignement animé pour les liens de navigation. */
+.main-nav ul li a::after {
+    content: ''; /* Pseudo-élément vide pour créer la barre. */
+    position: absolute; /* Positionne la barre de manière absolue par rapport au lien. */
+    left: 0; /* Commence à gauche du lien. */
+    bottom: -5px; /* Positionne 5px sous le texte du lien. */
+    width: 0; /* Largeur initiale de 0 (invisible). */
+    height: 2px; /* Hauteur de la barre. */
+    background-color: var(--accent-color); /* Couleur de la barre. */
+    transition: width 0.3s ease; /* Animation de la largeur. */
+}
+
+/* L'effet de soulignement apparaît au survol ou si le lien est actif. */
+.main-nav ul li a:hover::after,
+.main-nav ul li a.active::after {
+    width: 100%; /* La barre s'étend sur toute la largeur du lien. */
+}
+
+/* Dark Mode Toggle (Bouton de basculement du mode sombre) */
+.dark-mode-toggle {
+    background: none; /* Supprime l'arrière-plan du bouton. */
+    border: none; /* Supprime la bordure du bouton. */
+    font-size: 1.5em; /* Taille de l'icône. */
+    cursor: pointer; /* Indique que l'élément est cliquable. */
+    color: var(--primary-color); /* Couleur de l'icône. */
+    margin-left: 20px; /* Marge à gauche pour le séparer de la navigation. */
+    transition: color 0.3s ease; /* Transition douce pour le changement de couleur. */
+}
+
+/* Effet au survol du bouton. */
+.dark-mode-toggle:hover {
+    color: var(--accent-color); /* Change la couleur au survol. */
+}
+
+/* Icône de lune par défaut pour le mode clair. */
+.icon-moon::before {
+    content: "🌙"; /* Symbole Unicode de la lune. */
+}
+
+/* Icône de soleil en mode sombre. */
+body.dark-mode .icon-moon::before {
+    content: "☀️"; /* Symbole Unicode du soleil. */
+}
+
+/* Hamburger Menu (Menu hamburger, caché par défaut sur les grands écrans) */
+.hamburger-menu {
+    display: none; /* Caché par défaut, sera affiché via media queries pour mobile. */
+    flex-direction: column; /* Organise les barres du hamburger verticalement. */
+    cursor: pointer; /* Indique que l'élément est cliquable. */
+    position: relative; /* Nécessaire pour l'animation de la croix. */
+    z-index: 1001; /* Assure qu'il est au-dessus de l'en-tête et d'autres éléments. */
+}
+
+/* Styles pour chaque barre du menu hamburger. */
+.hamburger-menu span {
+    height: 3px; /* Hauteur de chaque barre. */
+    width: 25px; /* Largeur de chaque barre. */
+    background-color: var(--primary-color); /* Couleur des barres. */
+    margin-bottom: 5px; /* Espacement entre les barres. */
+    border-radius: 2px; /* Bords légèrement arrondis. */
+    transition: all 0.3s ease; /* Transition pour l'animation d'ouverture/fermeture. */
+}
+
+/* Main Content Area (Zone de contenu principale) */
+main {
+    padding: 40px 0; /* Padding vertical pour le contenu principal. */
+}
+
+/* Styles pour toutes les sections de contenu. */
+section {
+    margin-bottom: 60px; /* Marge inférieure pour espacer les sections. */
+    padding: 20px 0; /* Padding vertical pour chaque section. */
+}
+
+/* Supprime la marge inférieure de la dernière section pour éviter un espace excessif en bas. */
+section:last-of-type {
+    margin-bottom: 0;
+}
+
+/* Styles des titres de section. */
+.section-title {
+    text-align: center; /* Centre le titre. */
+    font-size: 2.5em; /* Grande taille de police. */
+    margin-bottom: 40px; /* Marge inférieure. */
+    color: var(--accent-color); /* Utilise la couleur d'accentuation. */
+    text-transform: uppercase; /* Met le texte en majuscules. */
+    letter-spacing: 2px; /* Espacement entre les lettres. */
+}
+
+/* Footer (Pied de page) */
+.main-footer {
+    background-color: var(--footer-bg); /* Utilise la couleur d'arrière-plan du pied de page. */
+    color: var(--footer-text-color); /* Utilise la couleur du texte du pied de page. */
+    padding: 40px 0; /* Padding vertical. */
+    text-align: center; /* Centre le texte dans le pied de page. */
+}
+
+/* Disposition des éléments dans le conteneur du pied de page. */
+.main-footer .container {
+    display: flex; /* Utilise Flexbox. */
+    flex-direction: column; /* Organise les éléments en colonne. */
+    align-items: center; /* Centre les éléments horizontalement. */
+    justify-content: center; /* Centre les éléments verticalement. */
+}
+
+/* Conteneur pour le contenu du pied de page (liens sociaux, copyright). */
+.footer-content {
+    display: flex; /* Utilise Flexbox. */
+    flex-direction: column; /* Organise les éléments en colonne. */
+    align-items: center; /* Centre les éléments horizontalement. */
+    gap: 20px; /* Espacement entre les éléments enfants. */
+}
+
+/* Conteneur pour les liens des réseaux sociaux. */
+.social-links {
+    display: flex; /* Utilise Flexbox pour aligner les icônes. */
+    gap: 15px; /* Espacement entre les icônes. */
+}
+
+/* Styles des icônes de réseaux sociaux. */
+.social-links img {
+    width: 30px; /* Largeur fixe. */
+    height: 30px; /* Hauteur fixe. */
+    /* Applique un filtre pour rendre les icônes grisées et très claires par défaut. */
+    filter: grayscale(100%) brightness(200%);
+    transition: filter 0.3s ease; /* Transition pour l'effet au survol. */
+}
+
+/* Effet au survol des icônes de réseaux sociaux. */
+.social-links img:hover {
+    /* Retire le filtre pour afficher les icônes en couleur normale au survol. */
+    filter: grayscale(0%) brightness(100%);
+}
+
+/* Styles des paragraphes dans le pied de page (par exemple, le copyright). */
+.main-footer p {
+    font-size: 0.9em; /* Taille de police légèrement plus petite. */
+    margin: 0; /* Supprime les marges par défaut. */
+    color: var(--footer-text-color); /* Utilise la couleur de texte du pied de page. */
+}
+
+/* Utility classes (Classes utilitaires) */
+/* Classe pour centrer le texte. */
+.text-center {
+    text-align: center;
+}
+/* Classe pour ajouter une grande marge supérieure. */
+.margin-top-large {
+    margin-top: 60px;
+}

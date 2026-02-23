@@ -1,0 +1,325 @@
+/*
+ * Fichier : components.css
+ * Description : Ce fichier regroupe les styles spécifiques aux différents composants
+ *              réutilisables ou sections majeures du site, comme le carrousel,
+ *              les cartes de produits de la galerie, la page "À propos" et la page "Contact".
+ *              Il utilise les variables CSS définies dans `main.css` pour assurer la cohérence du thème.
+ */
+
+/* Carousel Styles (Home Page) - Styles du carrousel (page d'accueil) */
+/*
+ * Conteneur principal du carrousel. Il établit un contexte de positionnement
+ * pour les diapositives et gère le débordement des images.
+ */
+.carousel {
+    position: relative; /* Définit un contexte de positionnement pour les enfants absolus. */
+    width: 100%; /* Prend toute la largeur disponible. */
+    height: 60vh; /* Hauteur du carrousel, ajustée à 60% de la hauteur du viewport. */
+    overflow: hidden; /* Cache tout contenu qui dépasse les limites du carrousel. */
+    margin-bottom: 60px; /* Marge en dessous du carrousel pour espacer les sections. */
+}
+
+/* Styles pour chaque diapositive individuelle du carrousel. */
+.carousel-slide {
+    position: absolute; /* Positionne les diapositives les unes sur les autres. */
+    top: 0; /* Aligné en haut. */
+    left: 0; /* Aligné à gauche. */
+    width: 100%; /* Prend toute la largeur du conteneur du carrousel. */
+    height: 100%; /* Prend toute la hauteur du conteneur du carrousel. */
+    background-size: cover; /* L'image de fond couvre tout l'espace sans déformation. */
+    background-position: center; /* Centre l'image de fond. */
+    opacity: 0; /* Invisible par défaut, contrôlé par JavaScript pour la transition. */
+    transition: opacity 1s ease-in-out; /* Transition douce pour l'apparition/disparition. */
+    display: flex; /* Utilise Flexbox pour centrer le texte. */
+    align-items: center; /* Centre verticalement le contenu (texte). */
+    justify-content: center; /* Centre horizontalement le contenu (texte). */
+    text-align: center; /* Centre le texte à l'intérieur de la diapositive. */
+}
+
+/* La classe `active` est ajoutée par JavaScript pour rendre la diapositive visible. */
+.carousel-slide.active {
+    opacity: 1; /* Rend la diapositive entièrement opaque (visible). */
+}
+
+/* Styles pour le texte affiché sur le carrousel. */
+.carousel-text {
+    background-color: rgba(0, 0, 0, 0.6); /* Fond semi-transparent noir pour le texte. */
+    color: white; /* Couleur du texte claire (blanc). */
+    padding: 20px 40px; /* Padding interne autour du texte. */
+    border-radius: 8px; /* Bords légèrement arrondis. */
+    max-width: 80%; /* Limite la largeur du texte pour ne pas qu'il s'étende trop. */
+    font-size: 2em; /* Grande taille de police. */
+    font-weight: 700; /* Texte très gras. */
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5); /* Ombre portée sur le texte pour améliorer la lisibilité. */
+}
+
+/* Gallery Product Card Styles - Styles des cartes de produits de la galerie */
+/*
+ * Conteneur de la grille pour les cartes de produits.
+ * Utilise CSS Grid pour une disposition flexible et réactive.
+ */
+.gallery-grid {
+    display: grid; /* Active le mode grille. */
+    /* Crée des colonnes qui s'ajustent automatiquement. Chaque colonne a une largeur
+       minimale de 280px et prendra une fraction égale de l'espace disponible. */
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px; /* Espacement entre les cartes de la grille. */
+    padding-top: 20px; /* Padding au-dessus de la grille. */
+}
+
+/* Styles pour chaque carte de produit individuelle. */
+.product-card {
+    background-color: var(--surface-color); /* Fond de la carte (blanc ou sombre selon le thème). */
+    border: 1px solid var(--border-color); /* Bordure légère. */
+    border-radius: 8px; /* Bords arrondis. */
+    overflow: hidden; /* Cache tout contenu qui dépasse les limites (ex: coins de l'image). */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05); /* Ombre légère pour donner de la profondeur. */
+    /* Transitions douces pour les effets de survol et l'animation d'opacité. */
+    transition: transform 0.3s ease, box-shadow 0.3s ease, opacity 0.8s ease-out;
+    opacity: 0; /* Invisible par défaut, pour l'animation d'apparition au scroll (via JavaScript). */
+    display: flex; /* Utilise Flexbox pour organiser le contenu interne (image, info). */
+    flex-direction: column; /* Empile l'image et l'info verticalement. */
+    height: 100%; /* S'assure que toutes les cartes ont la même hauteur, même si le contenu diffère. */
+}
+
+/* La classe `visible` est ajoutée par JavaScript lorsque la carte devient visible dans le viewport. */
+.product-card.visible {
+    opacity: 1; /* Rend la carte entièrement visible. */
+}
+
+/* Effet de survol sur la carte de produit. */
+.product-card:hover {
+    transform: translateY(-5px); /* Remonte légèrement la carte. */
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1); /* Augmente l'ombre pour un effet plus prononcé. */
+}
+
+/* Styles pour l'image à l'intérieur de la carte de produit. */
+.product-card img {
+    width: 100%; /* L'image prend toute la largeur de la carte. */
+    height: 250px; /* Hauteur fixe pour que toutes les images aient la même taille. */
+    object-fit: cover; /* Recadre l'image pour qu'elle couvre la zone sans déformation. */
+    border-bottom: 1px solid var(--border-color); /* Bordure en bas de l'image. */
+}
+
+/* Conteneur pour les informations du produit (titre, description). */
+.product-card .product-info {
+    padding: 15px; /* Padding interne. */
+    flex-grow: 1; /* Permet à cette section de prendre tout l'espace vertical restant. */
+    display: flex; /* Utilise Flexbox pour organiser le titre et la description. */
+    flex-direction: column; /* Empile le titre et la description verticalement. */
+    justify-content: space-between; /* Espace le titre et la description s'il y a plus de contenu. */
+}
+
+/* Styles du titre du produit. */
+.product-card .product-info h3 {
+    font-size: 1.3em; /* Taille de police du titre. */
+    margin-bottom: 8px; /* Marge sous le titre. */
+    color: var(--accent-color); /* Utilise la couleur d'accentuation pour le titre. */
+}
+
+/* Styles de la description du produit. */
+.product-card .product-info p {
+    font-size: 0.95em; /* Taille de police de la description. */
+    color: var(--secondary-color); /* Couleur secondaire pour la description. */
+    margin-bottom: 0; /* Supprime la marge inférieure par défaut des paragraphes. */
+}
+
+/* About Page Styles - Styles de la page "À propos" */
+/*
+ * Section "À propos", sert de conteneur général.
+ */
+.about-section {
+    position: relative; /* Définit un contexte de positionnement. */
+    background-color: var(--surface-color); /* Fond de la section. */
+    padding: 50px 0; /* Padding vertical. */
+    border-radius: 8px; /* Bords arrondis. */
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05); /* Ombre légère. */
+}
+
+/* Bannière d'image en haut de la section "À propos". */
+.about-banner {
+    position: absolute; /* Positionne la bannière par rapport à `.about-section`. */
+    top: 0; /* En haut. */
+    left: 0; /* À gauche. */
+    width: 100%; /* Prend toute la largeur. */
+    height: 250px; /* Hauteur fixe de la bannière. */
+    background-image: url('../images/tampon-signature.jpeg'); /* Image de fond. */
+    background-size: cover; /* L'image couvre toute la zone. */
+    background-position: center; /* Centre l'image. */
+    filter: brightness(0.4); /* Assombrit l'image de fond pour améliorer le contraste avec le texte. */
+    z-index: 1; /* Assure que la bannière est en dessous du contenu principal. */
+    border-radius: 8px 8px 0 0; /* Bords supérieurs arrondis. */
+}
+
+/* Contenu principal de la section "À propos". */
+.about-content {
+    position: relative; /* Positionne le contenu au-dessus de la bannière. */
+    z-index: 2; /* S'assure qu'il est au-dessus de la bannière. */
+    padding: 30px; /* Padding interne. */
+    text-align: left; /* Aligne le texte à gauche. */
+}
+
+/* Localisez .profile-container et modifiez-le ainsi : */
+.profile-container {
+    display: flex; 
+    flex-direction: column; /* Aligne l'image et le texte verticalement */
+    align-items: center;    /* Centre les éléments horizontalement */
+    margin-bottom: 30px; 
+    gap: 30px; 
+}
+
+/* Localisez .profile-image-wrapper et supprimez le margin-top négatif : */
+.profile-image-wrapper {
+    flex-shrink: 0; 
+    width: 180px; 
+    height: 180px; 
+    border-radius: 50%; 
+    overflow: hidden; 
+    border: 5px solid var(--surface-color); 
+    box-shadow: 0 0 15px rgba(0,0,0,0.2); 
+    margin-top: 20px; /* Remplace le -100px pour éviter la superposition */
+}
+
+/* Ajustez l'alignement du texte pour qu'il soit centré sous l'image : */
+.about-text {
+    flex-grow: 1;
+    text-align: center; /* Centre le texte pour un meilleur rendu visuel */
+}
+
+/* Titre dans la section de texte "À propos". */
+.about-text h2 {
+    font-size: 2.2em; /* Grande taille de police. */
+    color: var(--accent-color); /* Couleur d'accentuation. */
+    margin-top: 0; /* Supprime la marge supérieure. */
+    margin-bottom: 15px; /* Marge inférieure. */
+}
+
+/* Contact Page Styles - Styles de la page "Contact" */
+/*
+ * Section de contact principale.
+ */
+.contact-section {
+    background-color: var(--surface-color); /* Fond de la section. */
+    padding: 50px; /* Padding interne. */
+    border-radius: 8px; /* Bords arrondis. */
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05); /* Ombre légère. */
+    display: flex; /* Utilise Flexbox pour organiser les éléments. */
+    flex-wrap: wrap; /* Permet aux éléments de passer à la ligne si l'espace est insuffisant. */
+    gap: 40px; /* Espacement entre les éléments enfants (informations et formulaire). */
+    justify-content: center; /* Centre les éléments horizontalement. */
+}
+
+/* Styles pour le conteneur d'informations de contact et le conteneur du formulaire. */
+.contact-info, .contact-form-container {
+    flex: 1; /* Permet aux éléments de prendre une part égale de l'espace disponible. */
+    min-width: 300px; /* Largeur minimale avant que les éléments ne passent à la ligne. */
+}
+
+/* Titres des sections d'informations et de formulaire de contact. */
+.contact-info h2, .contact-form-container h2 {
+    font-size: 2em; /* Taille de police du titre. */
+    color: var(--accent-color); /* Couleur d'accentuation. */
+    margin-bottom: 25px; /* Marge inférieure. */
+}
+
+/* Paragraphes contenant les détails de contact. */
+.contact-details p {
+    margin-bottom: 10px; /* Marge inférieure. */
+    font-size: 1.1em; /* Taille de police. */
+    display: flex; /* Utilise Flexbox pour aligner l'icône et le texte. */
+    align-items: center; /* Centre les éléments verticalement. */
+}
+
+/* Texte en gras dans les détails de contact (ex: "Téléphone:"). */
+.contact-details p strong {
+    margin-right: 10px; /* Marge à droite pour séparer du contenu. */
+    color: var(--text-color-dark); /* Couleur de texte foncée. */
+}
+
+/* Icônes dans les détails de contact. */
+.contact-details p .icon {
+    font-size: 1.2em; /* Taille de l'icône. */
+    margin-right: 8px; /* Marge à droite pour séparer du texte. */
+    color: var(--accent-color); /* Couleur d'accentuation pour les icônes. */
+}
+
+/* Labels des champs du formulaire de contact. */
+.contact-form label {
+    display: block; /* Rend le label un élément de bloc pour qu'il prenne sa propre ligne. */
+    margin-bottom: 8px; /* Marge en dessous du label. */
+    font-weight: 600; /* Texte gras. */
+    color: var(--text-color-dark); /* Couleur de texte foncée. */
+}
+
+/* Styles pour les champs de saisie de texte, email et textarea du formulaire. */
+.contact-form input[type="text"],
+.contact-form input[type="email"],
+.contact-form textarea {
+    width: 100%; /* Prend toute la largeur disponible. */
+    padding: 12px; /* Padding interne. */
+    margin-bottom: 20px; /* Marge en dessous de chaque champ. */
+    border: 1px solid var(--border-color); /* Bordure légère. */
+    border-radius: 5px; /* Bords arrondis. */
+    font-family: 'Open Sans', sans-serif; /* Assure que la police est cohérente. */
+    font-size: 1em; /* Taille de police. */
+    background-color: var(--background-color); /* Fond du champ (clair ou sombre). */
+    color: var(--primary-color); /* Couleur du texte saisi. */
+    /* Transition douce pour la bordure et l'ombre au focus. */
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Styles des champs de formulaire au focus (quand l'utilisateur clique dessus). */
+.contact-form input[type="text"]:focus,
+.contact-form input[type="email"]:focus,
+.contact-form textarea:focus {
+    border-color: var(--accent-color); /* Change la couleur de la bordure. */
+    box-shadow: 0 0 0 2px rgba(106, 142, 115, 0.2); /* Ajoute une ombre autour du champ. */
+    outline: none; /* Supprime le contour par défaut du navigateur. */
+}
+
+/* Styles spécifiques pour le champ textarea. */
+.contact-form textarea {
+    resize: vertical; /* Permet de redimensionner verticalement uniquement. */
+    min-height: 120px; /* Hauteur minimale du textarea. */
+}
+
+/* Styles du bouton d'envoi du formulaire. */
+.contact-form button {
+    background-color: var(--accent-color); /* Fond du bouton (couleur d'accentuation). */
+    color: var(--text-color-light); /* Texte du bouton (clair). */
+    padding: 15px 30px; /* Padding interne. */
+    border: none; /* Supprime la bordure. */
+    border-radius: 5px; /* Bords arrondis. */
+    cursor: pointer; /* Indique que l'élément est cliquable. */
+    font-size: 1.1em; /* Taille de police. */
+    font-weight: 600; /* Texte gras. */
+    /* Transitions douces pour le fond et l'effet de transformation au survol. */
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+/* Effet de survol sur le bouton d'envoi. */
+.contact-form button:hover {
+    background-color: #55775c; /* Couleur de fond légèrement plus foncée au survol. */
+    transform: translateY(-2px); /* Remonte légèrement le bouton. */
+}
+
+/* Messages de succès du formulaire. */
+.form-message.success {
+    color: green; /* Texte vert pour le succès. */
+    margin-top: 15px; /* Marge supérieure. */
+    font-weight: bold; /* Texte gras. */
+}
+
+/* Messages d'erreur du formulaire. */
+.form-message.error {
+    color: red; /* Texte rouge pour l'erreur. */
+    margin-top: 15px; /* Marge supérieure. */
+    font-weight: bold; /* Texte gras. */
+}
+
+/* Hover effects for contact form inputs - Effets de survol pour les champs du formulaire de contact */
+.contact-form input[type="text"]:hover,
+.contact-form input[type="email"]:hover,
+.contact-form textarea:hover {
+    border-color: var(--secondary-color); /* Change la couleur de la bordure au survol. */
+}
